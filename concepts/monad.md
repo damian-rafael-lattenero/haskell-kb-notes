@@ -31,7 +31,7 @@ instance Monad Maybe where
 
 ## Laws
 
-Stated with the arguments applied, as LYAH, the Typeclassopedia and wiwinwlh give them:
+Stated with the arguments applied, as LYAH and the Typeclassopedia give them (wiwinwlh states the first two in the same form, and that "all monad instances must satisfy three laws"):
 
 - `forall k a. (return a >>= k) == k a` — left identity.
 - `forall m. (m >>= return) == m` — right identity.
