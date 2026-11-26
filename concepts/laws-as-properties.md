@@ -60,7 +60,7 @@ Three limits of the form, each from `../laws/README.md` and its runner:
 - A law that needs more than 60 s fails with `TIMEOUT` instead of hanging.
 
 The paper behind the tool is **not covered by the mirrored manuals** — bibliography: Claessen &
-Hughes, *QuickCheck: a lightweight tool for random testing of Haskell programs* (ICSE 1998).
+Hughes, *QuickCheck: a lightweight tool for random testing of Haskell programs* (ICFP 2000).
 
 ## The trap
 
