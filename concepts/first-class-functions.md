@@ -61,5 +61,5 @@ Gap seeds for phase P2 — only the gap, no equivalence claim:
 
 ## Sources
 
-- LYAH, «Higher order functions» — `../official/lyah/source_md/higher-order-functions.md` («Some higher-orderism is in order», «Maps and filters», «Lambdas»)
-- wiwinwlh, «Basics» — `../official/wiwinwlh/tutorial.md` («Functions»: "Functions may call themselves or other functions as arguments; a feature known as *higher-order functions*")
+- LYAH, «Higher order functions» — `../../official/lyah/source_md/higher-order-functions.md` («Some higher-orderism is in order», «Maps and filters», «Lambdas»)
+- wiwinwlh, «Basics» — `../../official/wiwinwlh/tutorial.md` («Functions»: "Functions may call themselves or other functions as arguments; a feature known as *higher-order functions*")

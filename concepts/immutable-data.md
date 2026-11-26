@@ -12,7 +12,7 @@ With immutable data both versions survive a change: "we can always refer to olde
 
 ## In Haskell
 
-Nothing is reassigned after a definition: "you can't set a variable to something and then set it to something else later" (LYAH, «Introduction»). Every operation on data is a function that *returns* a value.
+Nothing is reassigned after a definition: "you also can't set a variable to something and then set it to something else later" (LYAH, «Introduction»). Every operation on data is a function that *returns* a value.
 
 ```haskell
 xs = [1,2,3,4,5,6,7,8]      -- "an immutable list of numbers" (LYAH, «Introduction»)
@@ -54,9 +54,9 @@ Gap seeds for phase P2 — only the gap, no equivalence claim:
 
 ## Sources
 
-- LYAH, «Introduction» — `../official/lyah/source_md/introduction.md` («So what's Haskell?»)
-- LYAH, «Starting out» — `../official/lyah/source_md/starting-out.md` («Baby's first functions», «An intro to lists»)
-- LYAH, «Input and output» — `../official/lyah/source_md/input-and-output.md` (opening of the chapter)
-- LYAH, «Zippers» — `../official/lyah/source_md/zippers.md`
+- LYAH, «Introduction» — `../../official/lyah/source_md/introduction.md` («So what's Haskell?»)
+- LYAH, «Starting out» — `../../official/lyah/source_md/starting-out.md` («Baby's first functions», «An intro to lists»)
+- LYAH, «Input and output» — `../../official/lyah/source_md/input-and-output.md` (opening of the chapter)
+- LYAH, «Zippers» — `../../official/lyah/source_md/zippers.md`
 - Sibling note, not a mirror (under `~/Projects/`, outside this repo): `fp-kb/notes/okasaki-persistence-in-one-paragraph.md` — persistence and structural sharing.
 - Structural sharing and the cost of persistent updates: not covered by the mirrored manuals — bibliography: Okasaki, *Purely Functional Data Structures* (Cambridge University Press, 1998).

@@ -2,7 +2,7 @@
 
 > **Denotes.** A context in which a function that is already inside a context can be applied to a value inside one, and any plain value can be placed into an empty context.
 
-**Tier:** 1 · **Book ficha:** `B12` · **Law runs:** `laws/test/Canon/Applicative.hs`
+**Tier:** 1 · **Book ficha:** `B12` · **Law runs:** `../laws/test/Canon/Applicative.hs`
 
 ## The problem it solves
 
@@ -54,7 +54,7 @@ Gap seeds for phase P2 — only the gap, no equivalence claim:
 
 ## Sources
 
-- Typeclassopedia, «Applicative» — `../official/typeclassopedia/typeclassopedia.md` («Definition», «Laws»); «Monad» («Intuition»: the fixed structure, `m (m b)`)
-- LYAH, «A fistful of monads» — `../official/lyah/source_md/a-fistful-of-monads.md` (opening of the chapter: the question `<*>` answers)
-- LYAH, «Functors, applicative functors and monoids» — `../official/lyah/source_md/functors-applicative-functors-and-monoids.md` («Applicative functors»: `pure` and `<*>`)
-- wiwinwlh, «Applicatives» — `../official/wiwinwlh/tutorial.md` (the class, the four laws, the `Maybe` instance)
+- Typeclassopedia, «Applicative» — `../../official/typeclassopedia/typeclassopedia.md` («Definition», «Laws»); «Monad» («Intuition»: the fixed structure, `m (m b)`)
+- LYAH, «A fistful of monads» — `../../official/lyah/source_md/a-fistful-of-monads.md` (opening of the chapter: the question `<*>` answers)
+- LYAH, «Functors, applicative functors and monoids» — `../../official/lyah/source_md/functors-applicative-functors-and-monoids.md` («Applicative functors»: `pure` and `<*>`)
+- wiwinwlh, «Applicatives» — `../../official/wiwinwlh/tutorial.md` (the class, the four laws, the `Maybe` instance)

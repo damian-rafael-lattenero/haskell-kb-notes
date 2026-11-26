@@ -2,7 +2,7 @@
 
 > **Denotes.** A function of several arguments is a function of one argument that returns a function of the remaining ones, so giving it fewer arguments yields a function.
 
-**Tier:** 1 · **Book ficha:** `B04` · **Law runs:** `laws/test/Canon/Currying.hs`
+**Tier:** 1 · **Book ficha:** `B04` · **Law runs:** `../laws/test/Canon/Currying.hs`
 
 ## The problem it solves
 
@@ -60,6 +60,6 @@ Gap seeds for phase P2 — only the gap, no equivalence claim:
 
 ## Sources
 
-- LYAH, «Higher order functions» — `../official/lyah/source_md/higher-order-functions.md` («Curried functions», «Lambdas»)
-- wiwinwlh, «Basics» — `../official/wiwinwlh/tutorial.md` («Functions», «Currying», «Operators and Sections»)
+- LYAH, «Higher order functions» — `../../official/lyah/source_md/higher-order-functions.md` («Curried functions», «Lambdas»)
+- wiwinwlh, «Basics» — `../../official/wiwinwlh/tutorial.md` («Functions», «Currying», «Operators and Sections»)
 - The two `curry` / `uncurry` round trips as equations: not covered by the mirrored manuals — bibliography: Haskell 2010 Language Report, «Standard Prelude» (the definitions of `curry`, `uncurry`, `fst` and `snd`).

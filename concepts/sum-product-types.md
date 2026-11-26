@@ -58,6 +58,6 @@ Gap seeds for phase P2 — only the gap, no equivalence claim:
 
 ## Sources
 
-- LYAH, «Making our own types and typeclasses» — `../official/lyah/source_md/making-our-own-types-and-typeclasses.md` («Algebraic data types intro», «Record syntax»)
-- LYAH, «Syntax in functions» — `../official/lyah/source_md/syntax-in-functions.md` («Case expressions»)
-- wiwinwlh, «Basics» — `../official/wiwinwlh/tutorial.md` («Types», «Algebraic Datatypes»)
+- LYAH, «Making our own types and typeclasses» — `../../official/lyah/source_md/making-our-own-types-and-typeclasses.md` («Algebraic data types intro», «Record syntax»)
+- LYAH, «Syntax in functions» — `../../official/lyah/source_md/syntax-in-functions.md` («Case expressions»)
+- wiwinwlh, «Basics» — `../../official/wiwinwlh/tutorial.md` («Types», «Algebraic Datatypes»)

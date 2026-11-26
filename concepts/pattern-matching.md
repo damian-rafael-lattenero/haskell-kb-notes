@@ -67,5 +67,5 @@ Gap seeds for phase P2 — only the gap, no equivalence claim:
 
 ## Sources
 
-- LYAH, «Syntax in functions» — `../official/lyah/source_md/syntax-in-functions.md` («Pattern matching», «Case expressions»)
-- wiwinwlh, «Basics» — `../official/wiwinwlh/tutorial.md` («Pattern Matching», «Exhaustiveness»)
+- LYAH, «Syntax in functions» — `../../official/lyah/source_md/syntax-in-functions.md` («Pattern matching», «Case expressions»)
+- wiwinwlh, «Basics» — `../../official/wiwinwlh/tutorial.md` («Pattern Matching», «Exhaustiveness»)

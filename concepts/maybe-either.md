@@ -2,7 +2,7 @@
 
 > **Denotes.** The outcome of a computation that may fail, carried as an ordinary value: `Maybe a` says only *that* it failed, `Either e a` also says *why*.
 
-**Tier:** 1 · **Book ficha:** `B07` · **Law runs:** `laws/test/Canon/MaybeEither.hs`
+**Tier:** 1 · **Book ficha:** `B07` · **Law runs:** `../laws/test/Canon/MaybeEither.hs`
 
 ## The problem it solves
 
@@ -65,7 +65,7 @@ Gap seeds for phase P2 — only the gap, no equivalence claim:
 
 ## Sources
 
-- LYAH, «Making our own types and typeclasses» — `../official/lyah/source_md/making-our-own-types-and-typeclasses.md` («Type parameters», «Type synonyms»)
-- LYAH, «A fistful of monads» — `../official/lyah/source_md/a-fistful-of-monads.md` («Getting our feet wet with Maybe», «Monad laws»)
-- LYAH, «For a few monads more» — `../official/lyah/source_md/for-a-few-monads-more.md` («Error error on the wall»)
-- wiwinwlh — `../official/wiwinwlh/tutorial.md` («Exhaustiveness», «Error Handling» › «Either Monad»)
+- LYAH, «Making our own types and typeclasses» — `../../official/lyah/source_md/making-our-own-types-and-typeclasses.md` («Type parameters», «Type synonyms»)
+- LYAH, «A fistful of monads» — `../../official/lyah/source_md/a-fistful-of-monads.md` («Getting our feet wet with Maybe», «Monad laws»)
+- LYAH, «For a few monads more» — `../../official/lyah/source_md/for-a-few-monads-more.md` («Error error on the wall»)
+- wiwinwlh — `../../official/wiwinwlh/tutorial.md` («Exhaustiveness», «Error Handling» › «Either Monad»)

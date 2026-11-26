@@ -51,8 +51,8 @@ Gap seeds for phase P2 — only the gap, no equivalence claim:
 
 ## Sources
 
-- LYAH, «Types and Typeclasses» — `../official/lyah/source_md/types-and-typeclasses.md` («Typeclasses 101»)
-- LYAH, «Functors, applicative functors and monoids» — `../official/lyah/source_md/functors-applicative-functors-and-monoids.md` («Functors redux»: the laws are not enforced)
-- LYAH, «A fistful of monads» — `../official/lyah/source_md/a-fistful-of-monads.md` («Monad laws»: the compiler cannot check them)
-- Typeclassopedia, «Introduction» and «Applicative» — `../official/typeclassopedia/typeclassopedia.md`
+- LYAH, «Types and Typeclasses» — `../../official/lyah/source_md/types-and-typeclasses.md` («Typeclasses 101»)
+- LYAH, «Functors, applicative functors and monoids» — `../../official/lyah/source_md/functors-applicative-functors-and-monoids.md` («Functors redux»: the laws are not enforced)
+- LYAH, «A fistful of monads» — `../../official/lyah/source_md/a-fistful-of-monads.md` («Monad laws»: the compiler cannot check them)
+- Typeclassopedia, «Introduction» and «Applicative» — `../../official/typeclassopedia/typeclassopedia.md`
 - How constraints are resolved: not covered by the mirrored manuals — bibliography: Wadler & Blott, *How to make ad-hoc polymorphism less ad hoc* (POPL 1989).

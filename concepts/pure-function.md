@@ -51,9 +51,9 @@ Gap seeds for phase P2 — only the gap, no equivalence claim:
 
 ## Sources
 
-- LYAH, «Introduction» — `../official/lyah/source_md/introduction.md` («So what's Haskell?»)
-- LYAH, «Starting out» — `../official/lyah/source_md/starting-out.md` («Baby's first functions»)
-- LYAH, «Input and output» — `../official/lyah/source_md/input-and-output.md` (opening of the chapter)
-- LYAH, «Zippers» — `../official/lyah/source_md/zippers.md`
-- wiwinwlh, «Basics» — `../official/wiwinwlh/tutorial.md` («What is Haskell?», «Functions», «Side Effects»)
+- LYAH, «Introduction» — `../../official/lyah/source_md/introduction.md` («So what's Haskell?»)
+- LYAH, «Starting out» — `../../official/lyah/source_md/starting-out.md` («Baby's first functions»)
+- LYAH, «Input and output» — `../../official/lyah/source_md/input-and-output.md` (opening of the chapter)
+- LYAH, «Zippers» — `../../official/lyah/source_md/zippers.md`
+- wiwinwlh, «Basics» — `../../official/wiwinwlh/tutorial.md` («What is Haskell?», «Functions», «Side Effects»)
 - A formal definition of referential transparency: not covered by the mirrored manuals — bibliography: Søndergaard & Sestoft, *Referential transparency, definiteness and unfoldability* (Acta Informatica).

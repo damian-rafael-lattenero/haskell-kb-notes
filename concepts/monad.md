@@ -2,7 +2,7 @@
 
 > **Denotes.** A context in which each step may choose the next step from its own result, the context being carried through the whole chain.
 
-**Tier:** 1 · **Book ficha:** `B13` · **Law runs:** `laws/test/Canon/Monad.hs`
+**Tier:** 1 · **Book ficha:** `B13` · **Law runs:** `../laws/test/Canon/Monad.hs`
 
 ## The problem it solves
 
@@ -63,7 +63,7 @@ Gap seeds for phase P2 — only the gap, no equivalence claim:
 
 ## Sources
 
-- LYAH, «A fistful of monads» — `../official/lyah/source_md/a-fistful-of-monads.md` (opening of the chapter, «The Monad type class», «Monad laws»)
-- LYAH, «For a few monads more» — `../official/lyah/source_md/for-a-few-monads-more.md` («Error error on the wall»)
-- Typeclassopedia, «Monad» — `../official/typeclassopedia/typeclassopedia.md` («Definition», «Instances», «Intuition», «Laws»)
-- wiwinwlh, «Monads» — `../official/wiwinwlh/tutorial.md` («Monad Methods», «Monad Laws»)
+- LYAH, «A fistful of monads» — `../../official/lyah/source_md/a-fistful-of-monads.md` (opening of the chapter, «The Monad type class», «Monad laws»)
+- LYAH, «For a few monads more» — `../../official/lyah/source_md/for-a-few-monads-more.md` («Error error on the wall»)
+- Typeclassopedia, «Monad» — `../../official/typeclassopedia/typeclassopedia.md` («Definition», «Instances», «Intuition», «Laws»)
+- wiwinwlh, «Monads» — `../../official/wiwinwlh/tutorial.md` («Monad Methods», «Monad Laws»)

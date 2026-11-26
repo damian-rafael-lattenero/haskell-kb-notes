@@ -2,7 +2,7 @@
 
 > **Denotes.** <One sentence: what the concept means, stripped of every implementation detail.>
 
-**Tier:** <1, 2 or 3> · **Book ficha:** `<Bxx>` · **Law runs:** `laws/test/Canon/<Id>.hs`
+**Tier:** <1, 2 or 3> · **Book ficha:** `<Bxx>` · **Law runs:** `../laws/test/Canon/<Id>.hs`
 
 ## The problem it solves
 
@@ -28,6 +28,7 @@
 
 ## Sources
 
-- LYAH, «<Chapter title>» — `../official/lyah/source_md/<file>.md`
-- Typeclassopedia, §<n> — `../official/typeclassopedia/typeclassopedia.md`
+- LYAH, «<Chapter title>» — `../../official/lyah/source_md/<file>.md`
+- Typeclassopedia, §<n> — `../../official/typeclassopedia/typeclassopedia.md`
+- wiwinwlh, «<Section>» — `../../official/wiwinwlh/tutorial.md`
 - <Or: "Not covered by the mirrored manuals — bibliography: <work>.">

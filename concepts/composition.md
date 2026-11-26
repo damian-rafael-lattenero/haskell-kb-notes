@@ -2,7 +2,7 @@
 
 > **Denotes.** An operation on two functions that yields the function applying the second first and then the first — a new function, built without mentioning its argument.
 
-**Tier:** 1 · **Book ficha:** `B05` · **Law runs:** `laws/test/Canon/Composition.hs`
+**Tier:** 1 · **Book ficha:** `B05` · **Law runs:** `../laws/test/Canon/Composition.hs`
 
 ## The problem it solves
 
@@ -43,7 +43,7 @@ Each equation between functions is stated with its argument applied:
 
 Instances: `f`, `g`, `h :: t -> t` with `t` among `Maybe Bool`, `Either Bool Bool`, `[Bool]` and `(Bool, Bool)` (the last as the pair functor `(,) Bool`).
 
-The last three are the laws of `Category`, of which functions are the instance: replace `cat` "with the function constructor `(->)`" and "we recover precisely the familiar identity function `id` and function composition operator `(.)`"; "the only laws ... are that `id` should be the identity of `(.)`, and `(.)` should be associative" (Typeclassopedia, «Category»).
+The last three are the laws of `Category`, of which functions are the instance: the Typeclassopedia asks to "imagine the type variable `cat` replaced by the function constructor `(->)`", and there "we recover precisely the familiar identity function `id` and function composition operator `(.)`"; "the only laws ... are that `id` should be the identity of `(.)`, and `(.)` should be associative" (Typeclassopedia, «Category»).
 
 ## The trap
 
@@ -68,6 +68,6 @@ Gap seeds for phase P2 — only the gap, no equivalence claim:
 
 ## Sources
 
-- LYAH, «Higher order functions» — `../official/lyah/source_md/higher-order-functions.md` («Function application with $», «Function composition»)
-- wiwinwlh, «Basics» — `../official/wiwinwlh/tutorial.md` («Operators and Sections», «Function Composition»)
-- Typeclassopedia, «Category» — `../official/typeclassopedia/typeclassopedia.md`
+- LYAH, «Higher order functions» — `../../official/lyah/source_md/higher-order-functions.md` («Function application with $», «Function composition»)
+- wiwinwlh, «Basics» — `../../official/wiwinwlh/tutorial.md` («Operators and Sections», «Function Composition»)
+- Typeclassopedia, «Category» — `../../official/typeclassopedia/typeclassopedia.md`

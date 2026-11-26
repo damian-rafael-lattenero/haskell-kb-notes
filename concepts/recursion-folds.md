@@ -2,7 +2,7 @@
 
 > **Denotes.** A function over a recursive structure is defined by its cases — an edge case, and a step that combines one piece with the result for the rest; a fold is that recursion written once, parametrized by the combining function and the starting value.
 
-**Tier:** 1 · **Book ficha:** `B09` · **Law runs:** `laws/test/Canon/RecursionFolds.hs`
+**Tier:** 1 · **Book ficha:** `B09` · **Law runs:** `../laws/test/Canon/RecursionFolds.hs`
 
 ## The problem it solves
 
@@ -66,8 +66,8 @@ Gap seeds for phase P2 — only the gap, no equivalence claim:
 
 ## Sources
 
-- LYAH, «Recursion» — `../official/lyah/source_md/recursion.md` («Hello recursion!», «Maximum awesome», «Thinking recursively»)
-- LYAH, «Higher order functions» — `../official/lyah/source_md/higher-order-functions.md` («Only folds and horses», «Other folds»: the definitions)
-- LYAH, «Functors, applicative functors and monoids» — `../official/lyah/source_md/functors-applicative-functors-and-monoids.md` («Using monoids to fold data structures»: the signature of `foldr`)
-- LYAH, «For a few monads more» — `../official/lyah/source_md/for-a-few-monads-more.md` («foldM»: the signature of `foldl`)
-- LYAH, «Syntax in functions» — `../official/lyah/source_md/syntax-in-functions.md` («Pattern matching»: `sum'`, `length'`)
+- LYAH, «Recursion» — `../../official/lyah/source_md/recursion.md` («Hello recursion!», «Maximum awesome», «Thinking recursively»)
+- LYAH, «Higher order functions» — `../../official/lyah/source_md/higher-order-functions.md` («Only folds and horses», «Other folds»: the definitions)
+- LYAH, «Functors, applicative functors and monoids» — `../../official/lyah/source_md/functors-applicative-functors-and-monoids.md` («Using monoids to fold data structures»: the signature of `foldr`)
+- LYAH, «For a few monads more» — `../../official/lyah/source_md/for-a-few-monads-more.md` («foldM»: the signature of `foldl`)
+- LYAH, «Syntax in functions» — `../../official/lyah/source_md/syntax-in-functions.md` («Pattern matching»: `sum'`, `length'`)

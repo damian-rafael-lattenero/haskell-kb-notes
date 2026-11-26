@@ -2,7 +2,7 @@
 
 > **Denotes.** A value wrapped in a context that can have a function applied to what it holds, giving the same kind of context around the new content.
 
-**Tier:** 1 · **Book ficha:** `B11` · **Law runs:** `laws/test/Canon/Functor.hs`
+**Tier:** 1 · **Book ficha:** `B11` · **Law runs:** `../laws/test/Canon/Functor.hs`
 
 ## The problem it solves
 
@@ -22,7 +22,7 @@ instance Functor Maybe where
 ```
 
 From the container view, `fmap` "applies a function to each element of a container, without altering the structure of the container"; from the context view, it "applies a function to a value without altering its context" (Typeclassopedia). Written `fmap :: (a -> b) -> (f a -> f b)`, it *lifts* a normal function into the "`f` world".
-Instances the Typeclassopedia names: `[]`, `Maybe`, `Either e` (possible failure "with some extra information"), and `((,) e)`, "a container which holds an 'annotation' of type `e` along with the actual value".
+Instances the Typeclassopedia names: `[]`, `Maybe`, `Either e` (a failure that "can carry some extra information about the failure"), and `((,) e)`, "a container which holds an 'annotation' of type `e` along with the actual value".
 
 ## Laws
 
@@ -42,7 +42,7 @@ Being an instance is not being a functor: the compiler accepts any `fmap` of the
 fmap g (x:xs) = g x : g x : fmap g xs   -- typechecks, duplicates every element
 ```
 
-"It typechecks, but it violates the functor laws" — `fmap id [True]` gives `[True,True]`. LYAH says of a similar instance: "Even though it's part of the `Functor` typeclass, it doesn't obey the functor laws and is therefore not a functor".
+The Typeclassopedia calls it a 'valid' instance: "(it typechecks), but it violates the functor laws" — and `fmap id [True]` gives `[True,True]`. LYAH says of a similar instance: "Even though it's part of the `Functor` typeclass, it doesn't obey the functor laws and is therefore not a functor".
 
 ## What other languages lack
 
@@ -56,6 +56,6 @@ Gap seeds for phase P2 — only the gap, no equivalence claim:
 
 ## Sources
 
-- LYAH, «Functors, applicative functors and monoids» — `../official/lyah/source_md/functors-applicative-functors-and-monoids.md` («Functors redux»: the class and the two laws)
-- LYAH, «A fistful of monads» — `../official/lyah/source_md/a-fistful-of-monads.md` (opening of the chapter: the question `fmap` answers)
-- Typeclassopedia, «Functor» — `../official/typeclassopedia/typeclassopedia.md` («Definition», «Instances», «Laws», «Intuition»)
+- LYAH, «Functors, applicative functors and monoids» — `../../official/lyah/source_md/functors-applicative-functors-and-monoids.md` («Functors redux»: the class and the two laws)
+- LYAH, «A fistful of monads» — `../../official/lyah/source_md/a-fistful-of-monads.md` (opening of the chapter: the question `fmap` answers)
+- Typeclassopedia, «Functor» — `../../official/typeclassopedia/typeclassopedia.md` («Definition», «Instances», «Laws», «Intuition»)
