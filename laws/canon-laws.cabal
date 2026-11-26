@@ -1,0 +1,43 @@
+cabal-version:      3.0
+name:               canon-laws
+version:            0.1.0.0
+synopsis:           The Canon made executable: every law is a QuickCheck property
+description:
+  One module per concept under @test/Canon@, each stating the laws of the
+  concept as named QuickCheck properties.  @cabal test@ is the oracle of the
+  Canon: a note may state a law only if the matching property is green here.
+author:             lattenero
+maintainer:         lattenero
+build-type:         Simple
+tested-with:        GHC == 9.12.2
+
+-- The Hackage index state is pinned in cabal.project: it is a project field,
+-- not a package one.
+library
+  hs-source-dirs:   src
+  exposed-modules:  Canon.Free
+  build-depends:    base ^>= 4.21
+  default-language: GHC2021
+  ghc-options:      -Wall
+
+test-suite canon-laws
+  type:             exitcode-stdio-1.0
+  hs-source-dirs:   test
+  main-is:          Main.hs
+  other-modules:
+      Canon.Applicative
+    Canon.Composition
+    Canon.Currying
+    Canon.FoldableTraversable
+    Canon.FreeMonad
+    Canon.Functor
+    Canon.Monad
+    Canon.MaybeEither
+    Canon.RecursionFolds
+    Canon.SemigroupMonoid
+  build-depends:
+      base ^>= 4.21
+    , canon-laws
+    , QuickCheck >= 2.14 && < 3
+  default-language: GHC2021
+  ghc-options:      -Wall
