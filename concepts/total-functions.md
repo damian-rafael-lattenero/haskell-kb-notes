@@ -7,12 +7,12 @@
 ## The problem it solves
 
 A signature `[a] -> a` promises a value for every list, and `head` cannot keep that promise for
-`[]`. The type does not say so. "The compiler can't reason about the runtime safety of partial
-functions purely from the information specified in the language and as such the proof of safety
-is left to the user to guarantee": "like any unchecked property its safety or not-safety is
-going to depend on the diligence of the programmer" (wiwinwlh, lines 6776-6782). LYAH shows the
-failure: `charName 'h'` dies with `*** Exception: ... Non-exhaustive patterns in function
-charName` (lines 85-86).
+`[]`. The type does not say so. wiwinwlh: "the compiler can't reason about the runtime safety of partial functions purely from the information specified in the language and as such the proof of safety is left to the user to guarantee" (lines 6776-6778).
+
+And the guarantee rests on a person: "like any unchecked property its safety or not-safety is going to depend on the diligence of the programmer" (wiwinwlh, lines 6779-6782).
+
+LYAH shows the failure: `charName 'h'` dies with `*** Exception: ... Non-exhaustive patterns in
+function charName` (lines 85-86).
 
 ## In Haskell
 
@@ -21,38 +21,41 @@ head    :: [a] -> a             -- partial: the empty list        wiwinwlh, line
 headMay :: [a] -> Maybe a       -- total: Nothing when undefined  wiwinwlh, lines 6840 and 6847
 ```
 
-"A *partial function* is a function which doesn't terminate and yield a value for all given
-inputs. Conversely a *total function* terminates and is always defined for all inputs" (wiwinwlh,
-lines 6771-6773). The manual lists the Prelude's partial functions by where they fail: empty
-lists (`head`, `init`, `tail`, `last`, `maximum`...), `Nothing` (`fromJust`), invalid strings
-(`read`), infinite lists (`sum`, `product`, `reverse`), negative numbers (`(!!)`, `toEnum`)
-(lines 6791-6830). The total replacements come in three shapes: `May` (return `Nothing`), `Def`
-(a default value) and `Note` (`error` with a message — "This is not safe, but slightly easier
-to debug!") (lines 6838-6843).
+A partial function does not terminate with a value for all inputs; a total function "terminates and is always defined for all inputs" (wiwinwlh, lines 6771-6773).
+
+The manual lists the Prelude's partial functions by where they fail: empty lists (`head`,
+`init`, `tail`, `last`, `maximum`...), `Nothing` (`fromJust`), invalid strings (`read`), infinite
+lists (`sum`, `product`, `reverse`), negative numbers (`(!!)`, `toEnum`) (lines 6791-6830).
+
+The total replacements come in three shapes: `May` (return `Nothing`), `Def` (a default value)
+and `Note` (`error` with a message — "is not safe, but slightly easier to debug", lines
+6842-6843).
 
 Three sources of partiality that the type accepts without a word:
 
-- A pattern match with no catch-all clause: "we should always include a catch-all pattern so that
-  our program doesn't crash if we get some unexpected input" (LYAH, lines 89-90).
-- Guards that can all be false: "If it evaluates to `False`, checking drops through to the next
-  guard and so on" — hence "the last guard is `otherwise`", which "catches everything" (LYAH,
-  lines 289 and 298-299).
+- A pattern match with no catch-all clause. LYAH: "we should always include a catch-all pattern so that our program doesn't crash if we get some unexpected input" (lines 89-90).
+
+- Guards that can all be false: "If it evaluates to `False`, checking drops through to the next guard and so on" (LYAH, line 289) — hence the last guard is usually `otherwise`, which
+  catches everything (lines 298-299).
+
 - The bottom: `undefined :: a`, a value in every type (wiwinwlh, lines 2715-2722).
 
 ## Laws
 
-No law runs. The contract of a total replacement is a rule in words, "return `Nothing` when the
-function is not defined for the inputs" (wiwinwlh, line 6840), which for `headMay` gives:
+No law runs. The contract of a total replacement is a rule in words, "return Nothing when the function is not defined for the inputs" (wiwinwlh, line 6840). For `headMay` that gives one
+equation:
 
 - `headMay [] = Nothing` — the one input where `head` is undefined (lines 6799-6801)
 
 ## The trap
 
-"The compiler accepted it, so it is safe." It is not: partiality is invisible in the type
-(wiwinwlh, lines 6776-6783). And the sneakiest cases are total on every finite list: `sum`,
-`product` and `reverse` are "Partial for infinite lists" (lines 6819-6823) — a test suite with
-finite inputs never meets the failure. The `Note` replacements do not fix it either: they are
-still partial (lines 6842-6843).
+The belief that the compiler accepted it, so it is safe. It is not: partiality is invisible in
+the type (wiwinwlh, lines 6776-6783).
+
+The sneakiest cases are total on every finite list. `sum`, `product` and `reverse` are listed
+as "Partial for infinite lists" (wiwinwlh, lines 6819-6823): a test suite with finite inputs
+never meets the failure. The `Note` replacements do not fix it either: they are still partial
+(lines 6842-6843).
 
 ## What other languages lack
 

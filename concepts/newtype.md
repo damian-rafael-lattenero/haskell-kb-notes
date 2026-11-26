@@ -2,17 +2,16 @@
 
 > **Denotes.** A new type with exactly the values of an existing one and no runtime cost, used to give those values a different identity.
 
-**Tier:** 2 · **Book ficha:** `B17` · **Law runs:** — (no executable law: a `newtype` has the values of the type it wraps, so there is no equation beyond "it is another type")
+**Tier:** 2 · **Book ficha:** `B17` · **Law runs:** — (no executable law: a `newtype` has the values of the type it wraps, so there is no equation beyond being another type)
 
 ## The problem it solves
 
 A type already has an instance of a class and a second one is needed, or two values with the
 same representation must not be mixed. With `data`, wrapping and unwrapping costs something at
-run time; with `type`, there is no new type at all. `newtype` exists "exactly for these cases
-when we want to just take one type and wrap it in something to present it as another type"
-(LYAH, line 1168). wiwinwlh gives the everyday case: velocity and other quantities are all
-doubles, and "the user may not want to mix doubles with other vector quantities" (lines
-2697-2700).
+run time (LYAH, lines 1177-1178); with `type`, there is no new type at all. The keyword is made
+"exactly for these cases when we want to just take one type and wrap it in something to present it as another type" (LYAH, line 1168).
+
+wiwinwlh gives the everyday case: velocity and other quantities are all doubles, and "the user may not want to mix doubles with other vector quantities" (lines 2697-2700).
 
 ## In Haskell
 
@@ -23,30 +22,32 @@ newtype DiffList a = DiffList { getDiffList :: [a] -> [a] }   -- LYAH, line 512
 ```
 
 - Exactly one constructor with exactly one field (LYAH, lines 1183 and 1194).
-- Zero cost: Haskell "can get rid of the wrapping and unwrapping once it resolves which value
-  is of what type" (LYAH, lines 1179-1180); the type "will be represented as simply just a
-  machine double with no overhead" (wiwinwlh, lines 2706-2707).
+- Zero cost: Haskell "can get rid of the wrapping and unwrapping once it resolves which value is of what type" (LYAH, lines 1179-1180); the wrapped value keeps its machine representation
+  (wiwinwlh, lines 2706-2707).
 - Instances can be derived for `Eq`, `Ord`, `Enum`, `Bounded`, `Show` and `Read`, provided the
   wrapped type has them (LYAH, lines 1196-1198).
-- The `Writer` wrapper exists "so that it can be made an instance of `Monad` and that its type is
-  separate from a normal tuple" (LYAH, line 224).
+- The `Writer` wrapper exists so that the tuple can be made an instance of `Monad` and stay
+  separate from a normal tuple (LYAH, line 224).
 
 ## Laws
 
 No law runs. The rules are structural, and the compiler checks them:
 
 - One constructor, one field — not several constructors, not zero fields (LYAH, lines 1183-1194).
-- Same values, same representation, different type (wiwinwlh, lines 2692-2695).
+- Same representation, different type: the compiler can tell apart types that are
+  representationally identical but semantically different (wiwinwlh, lines 2692-2695).
 
 ## The trap
 
-`type` is not a weaker `newtype`: it is no new type. `type IntList = [Int]` only gives "another
-name to an already existing type"; the two names "can be used interchangeably" and "we don't
-get an `IntList` value constructor" (LYAH, § `type` vs. `newtype` vs. `data`, lines 1385-1395).
-So a synonym gives no second instance and no protection against mixing. Smallest contrast:
-`type Celsius = Double` lets a Celsius be used as any `Double`; `newtype Celsius = Celsius
-Double` does not. A second fact from the same chapter: a `newtype` "is also lazier" than `data`
-(lines 1305-1306), so a `newtype` wrapper is not a strict field.
+`type` is not a weaker `newtype`: it is no new type. `type IntList = [Int]` is only "another name to an already existing type" (LYAH, lines 1385-1393): no value constructor comes with it,
+and the two names mean the same type.
+
+So a synonym gives no second instance and no protection against mixing. For contrast: with
+`type Celsius = Double` a Celsius is usable as any `Double`; with `newtype Celsius = Celsius
+Double` it is not.
+
+A second fact from the same chapter: "not only is `newtype` faster, it's also lazier" (LYAH,
+line 1306), so a `newtype` wrapper is not a strict field.
 
 ## What other languages lack
 

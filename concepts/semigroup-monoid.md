@@ -7,7 +7,7 @@
 ## The problem it solves
 
 Summing prices, multiplying factors, concatenating logs and AND-ing flags are four pieces of
-code that differ only in "what is combine" and "what is empty". Written separately, each one
+code that differ only in what gets combined and what the empty value is. Written separately, each one
 re-decides the same two things, and every fold over a data structure needs its own version.
 A monoid names those two things once, so one fold serves every case: `foldMap g = mconcat . map g`
 works for any combining function (Typeclassopedia, § Foldable, line 1325).
@@ -46,12 +46,15 @@ last one, line 1021.)
 
 ## The trap
 
-"Monoid" suggests appending lists, but the operation can be anything associative. The
-Typeclassopedia calls the method names "rather unfortunately named" and "misleading since many
-monoids have little to do with appending" (lines 1017-1019). Smallest example, from the same
-section: `getSum (mconcat . map Sum $ [1..5])` is `15` — the "append" adds (lines 1043-1046).
-The other half of the trap: `-` looks combinable and is not — `(5 - 3) - 4` and `5 - (3 - 4)`
-give different numbers (LYAH, lines 1486-1487).
+The name suggests appending lists, but the operation can be anything associative. The
+Typeclassopedia calls the methods "rather unfortunately named" (line 1017) and adds that this is
+"misleading since many monoids have little to do with appending" (line 1019).
+
+Smallest example, from the same section: `getSum (mconcat . map Sum $ [1..5])` is `15` — the
+operation that the manual calls an append adds (lines 1043-1046).
+
+The other half of the trap: "`*` is associative, and so is `++`, but `-`, for example, is not"
+(LYAH, line 1486).
 
 ## What other languages lack
 

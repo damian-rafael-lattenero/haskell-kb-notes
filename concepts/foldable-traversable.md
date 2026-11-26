@@ -47,7 +47,7 @@ of it can be expressed through `toList` (line 1421). A fourth Traversable law, n
 
 `Foldable` sees the elements, not the structure. `length (2,3)` is `1` (Typeclassopedia,
 line 1436) and the depth of a tree cannot be computed with it (line 1423). Smallest case is
-the pair: its only element is the second component, so `foldMap f (s, x) = f x`.
+the pair: its `Foldable` instance holds one element — hence that length.
 A second trap belongs to the laws, not the class: traversing a list of `n` elements with the
 list applicative gives the product of the branch counts, `k^n` results, and never finishes —
 `laws/` never pairs `[]` with a bigger structure (`../laws/README.md`).

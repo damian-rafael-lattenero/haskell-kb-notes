@@ -6,14 +6,15 @@
 
 ## The problem it solves
 
-Composing three passes over a list should not mean walking it three times. LYAH: in an
-imperative language `doubleMe(doubleMe(doubleMe(xs)))` "would probably pass through the list
-once and make a copy", then twice more; in Haskell "it only does one pass through the list and
-only when you really need it" (lines 60-67). It also makes unbounded data usable: `take 24
-[13,26..]` takes the first 24 multiples of 13 out of a list that has no end (LYAH, «Starting
-out», lines 592-599). wiwinwlh sums it up: algorithms over bounded and unbounded structures
-"inhabit the same type signatures and be composed without any additional need to restructure
-their logic or force intermediate computations" (lines 6273-6276).
+Composing three passes over a list should not mean walking it three times. LYAH: for an
+imperative language, `doubleMe(doubleMe(doubleMe(xs)))` "would probably pass through the list once and make a copy and then return it" (line 60).
+
+In Haskell it "only does one pass through the list and only when you really need it" (LYAH,
+line 67).
+
+It also makes unbounded data usable: `take 24 [13,26..]` takes the first 24 multiples of 13
+out of a list that has no end (LYAH, «Starting out», lines 592-599). wiwinwlh states the gain:
+algorithms over bounded and unbounded structures "operate over both unbounded and bounded data structures can inhabit the same type signatures and be composed without any additional need to restructure their logic or force intermediate computations" (lines 6273-6276).
 
 ## In Haskell
 
@@ -27,10 +28,10 @@ zip [1..] ["apple", "orange", "cherry", "mango"]
 -- [(1,"apple"),(2,"orange"),(3,"cherry"),(4,"mango")]   -- LYAH, lines 870-872
 ```
 
-"Haskell is **lazy**. That means that unless specifically told otherwise, Haskell won't execute
-functions and calculate things until it's really forced to show you a result" (LYAH,
-«Introduction», lines 55-56). It is a hybrid: laziness by default, strictness where asked for
-(wiwinwlh, lines 6283-6287).
+"Haskell is **lazy**. That means that unless specifically told otherwise, Haskell won't execute functions and calculate things until it's really forced to show you a result" (LYAH,
+«Introduction», lines 55-56).
+
+It is a hybrid: laziness by default, strictness where asked for (wiwinwlh, lines 6283-6287).
 
 ## Laws
 
@@ -42,12 +43,12 @@ No law runs. The equations below are the manuals' examples, not verified propert
 
 ## The trap
 
-Laziness is free to use and not free to reason about. "It is difficult to write production
-Haskell code that operates in constant memory without some insight into the evaluation model":
-many codebases make constructors strict by default, or enable `StrictData`, "to prevent space
-leaks" (wiwinwlh, lines 6606-6609). The smallest case is in the same manual: a thunk that
-nobody demands is kept, and a fold that builds one thunk per element keeps them all
-(`foldl (+) 1 [2..]` is `((((1 + 2) + 3) + 4) + ...)`, lines 6956-6958).
+Laziness is free to use and not free to reason about. "It is difficult to write production Haskell code that operates in constant memory without some insight into the evaluation model"
+(wiwinwlh, lines 6606-6607).
+
+So many codebases make constructors strict by default, or enable `StrictData`, to "prevent space leaks" (wiwinwlh, line 6609). The same manual shows the shape that grows: `foldl (+) 1
+[2..]` is `((((1 + 2) + 3) + 4) + ...)`, one more layer per element (lines 658-659).
+
 The other side: an infinite list is usable only through a consumer that needs a finite prefix —
 evaluating it whole "would never finish" (LYAH, «Starting out», line 597).
 

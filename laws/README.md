@@ -1,7 +1,6 @@
 # canon-laws — the Canon made executable
 
 Every law of the Canon is a QuickCheck property here; `cabal test` is the oracle.
-
 ## Run
 
     cd laws && cabal test        # first run downloads Hackage and builds QuickCheck
